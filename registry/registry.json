@@ -1,19 +1,18 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "repo": "italia-corpus",
-  "source_repo": "dataciviclab/italia-corpus",
-  "updated_at": "2026-10-19",
+  "source_repo": "Andreacnt/italia-corpus",
+  "updated_at": "2026-11-30",
+  "gcs": {
+    "clean": "year",
+    "prefix": "italia-corpus/"
+  },
   "datasets": [
     {
       "slug": "akn_act_meta",
       "name": "Akn Act Meta",
       "description": "Metadati AKN per atto (EIV, ELI, mod counts, workflow). Una riga per atto con XML AKN processato. PK = fonte_file.",
-      "source": "",
       "source_id": "italia_corpus",
-      "period": {
-        "start": 1874,
-        "end": 2026
-      },
       "tags": [
         "normativa",
         "akn",
@@ -21,125 +20,110 @@
         "eiv"
       ],
       "category": "normativa",
+      "period": {
+        "start": 1874,
+        "end": 2026
+      },
+      "partitions": {
+        "2026": 20805
+      },
       "columns": [
         {
           "name": "fonte_file",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "fonte_urn",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "fonte_codice",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "eiv_raw",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "eiv",
           "type": "DATE",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "eli_version",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "eli_type_document",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "eli_date_document",
           "type": "DATE",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "n_refs",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "n_event_ref",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "n_repeal_events",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "n_active_mods",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "mod_types_json",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "has_workflow",
           "type": "BOOLEAN",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "n_passive_ref",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "event_types_json",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         }
       ],
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-clean/italia-corpus/akn_act_meta/2026/akn_act_meta_2026_clean.parquet",
-        "multi_file": false
-      },
-      "stage": "incubating",
       "mart_refs": [
         "akn_act_meta__mart_eiv_per_decennio",
         "akn_act_meta__mart_modifiche_anno"
-      ]
+      ],
+      "last_run": {
+        "at": "2026-11-30T20:05:18.062436+00:00",
+        "year": 2026,
+        "status": "SUCCESS"
+      }
     },
     {
       "slug": "akn_relations",
       "name": "Akn Relations",
       "description": "Relazioni AKN tipizzate dal corpus Normattiva (citation, insertion, repeal, substitution, eventRef, passiveRef). Una riga per relazione estratta dall'XML.",
-      "source": "",
       "source_id": "italia_corpus",
-      "period": {
-        "start": 1874,
-        "end": 2026
-      },
       "tags": [
         "normativa",
         "akn",
@@ -147,71 +131,65 @@
         "relazioni"
       ],
       "category": "normativa",
+      "period": {
+        "start": 1874,
+        "end": 2026
+      },
+      "partitions": {
+        "2026": 424608
+      },
       "columns": [
         {
           "name": "edge_id",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "fonte_urn",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "fonte_codice",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "target_urn",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "rel_type",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "origin",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "detail",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         }
       ],
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-clean/italia-corpus/akn_relations/2026/akn_relations_2026_clean.parquet",
-        "multi_file": false
-      },
-      "stage": "incubating",
       "mart_refs": [
         "akn_relations__mart_relazioni_per_tipo",
         "akn_relations__mart_modifiche_tipizzate"
-      ]
+      ],
+      "last_run": {
+        "at": "2026-11-30T20:05:18.571851+00:00",
+        "year": 2026,
+        "status": "SUCCESS"
+      }
     },
     {
       "slug": "normativa",
       "name": "Normativa",
       "description": "Corpus normativa Italia (Normattiva → AKN/MD): una riga per file atto del corpus. PK tecnico = filename (univoco). urn può ripetersi (ORIGINALE + VIGENZA). Include qualità grafo, materia tematica, sunsetting e metadati AKN (EIV).",
-      "source": "",
       "source_id": "italia_corpus",
-      "period": {
-        "start": 1874,
-        "end": 2026
-      },
       "tags": [
         "normativa",
         "corpus",
@@ -219,259 +197,222 @@
         "italia"
       ],
       "category": "normativa",
+      "period": {
+        "start": 1874,
+        "end": 2026
+      },
+      "partitions": {
+        "2026": 22379
+      },
       "columns": [
         {
           "name": "filename",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "collezione",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "tipo",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "data",
           "type": "DATE",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "numero",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "oggetto",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "celex",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "anno_atto",
           "type": "INTEGER",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anno_dir",
           "type": "INTEGER",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "ritardo",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "urn",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "codice_redazionale",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "stato",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "country_code"
         },
         {
           "name": "vigente",
           "type": "BOOLEAN",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "lunghezza_caratteri",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "lunghezza_parole",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "riferimenti_interni",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "duplicato",
           "type": "BOOLEAN",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "n_citazioni",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "orfano",
           "type": "BOOLEAN",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "qualita_score",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "materia",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "sunsetting_score",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "eta_anni",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anni_senza_citazioni",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "ingresso_in_vigore",
           "type": "DATE",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "akn_n_refs",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "akn_n_active_mods",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "akn_n_passive_ref",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "akn_n_repeal_events",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "akn_mod_types",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "akn_has_workflow",
           "type": "BOOLEAN",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "akn_meta_source",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "n_articoli_cost",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "articoli_cost",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "abrogato_da",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "n_abrogazioni",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "atto_id",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         }
       ],
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-clean/italia-corpus/normativa/2026/normativa_2026_clean.parquet",
-        "multi_file": false
-      },
-      "stage": "incubating",
       "mart_refs": [
         "normativa__mart_atti_per_tipo",
         "normativa__mart_materia_stato",
         "normativa__mart_candidati_sunsetting"
-      ]
+      ],
+      "last_run": {
+        "at": "2026-11-30T20:05:19.873642+00:00",
+        "year": 2026,
+        "status": "SUCCESS"
+      }
     },
     {
       "slug": "riferimenti",
       "name": "Riferimenti",
       "description": "Grafo riferimenti del corpus normativa: archi fonte→bersaglio da regex markdown e citazioni AKN. PK = fonte_source_path + bersaglio_source_path + origine. Le colonne *_filename restano nel formato engine per legal-graph.",
-      "source": "",
       "source_id": "italia_corpus",
-      "period": {
-        "start": 1874,
-        "end": 2026
-      },
       "tags": [
         "normativa",
         "grafo",
@@ -479,121 +420,110 @@
         "riferimenti"
       ],
       "category": "normativa",
+      "period": {
+        "start": 1874,
+        "end": 2026
+      },
+      "partitions": {
+        "2026": 135114
+      },
       "columns": [
         {
           "name": "fonte_source_path",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "bersaglio_source_path",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "fonte_source_file",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "bersaglio_source_file",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "fonte_filename",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "bersaglio_filename",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "fonte_anno",
           "type": "INTEGER",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "bersaglio_anno",
           "type": "INTEGER",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "fonte_stato",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "bersaglio_stato",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "fonte_materia",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "bersaglio_materia",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "peso",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "risolto",
           "type": "BOOLEAN",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "origine",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "rel_type",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "contesto",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         }
       ],
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-clean/italia-corpus/riferimenti/2026/riferimenti_2026_clean.parquet",
-        "multi_file": false
-      },
-      "stage": "incubating",
       "mart_refs": [
         "riferimenti__mart_debt_legale",
         "riferimenti__mart_citazioni_per_origine",
         "riferimenti__mart_top_bersagli"
-      ]
+      ],
+      "last_run": {
+        "at": "2026-11-30T20:05:20.503843+00:00",
+        "year": 2026,
+        "status": "SUCCESS"
+      }
     }
   ],
   "marts": [
@@ -601,244 +531,108 @@
       "slug": "akn_act_meta__mart_eiv_per_decennio",
       "dataset": "akn_act_meta",
       "table": "mart_eiv_per_decennio",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/italia-corpus/akn_act_meta/2026/mart_eiv_per_decennio.parquet",
-        "multi_file": false
-      }
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "decennio"
+      ]
     },
     {
       "slug": "akn_act_meta__mart_modifiche_anno",
       "dataset": "akn_act_meta",
       "table": "mart_modifiche_anno",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/italia-corpus/akn_act_meta/2026/mart_modifiche_anno.parquet",
-        "multi_file": false
-      }
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "anno_atto"
+      ]
     },
     {
       "slug": "akn_relations__mart_modifiche_tipizzate",
       "dataset": "akn_relations",
       "table": "mart_modifiche_tipizzate",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/italia-corpus/akn_relations/2026/mart_modifiche_tipizzate.parquet",
-        "multi_file": false
-      }
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "rel_type"
+      ]
     },
     {
       "slug": "akn_relations__mart_relazioni_per_tipo",
       "dataset": "akn_relations",
       "table": "mart_relazioni_per_tipo",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/italia-corpus/akn_relations/2026/mart_relazioni_per_tipo.parquet",
-        "multi_file": false
-      }
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "rel_type",
+        "origin"
+      ]
     },
     {
       "slug": "normativa__mart_atti_per_tipo",
       "dataset": "normativa",
       "table": "mart_atti_per_tipo",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/italia-corpus/normativa/2026/mart_atti_per_tipo.parquet",
-        "multi_file": false
-      }
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "tipo",
+        "stato"
+      ]
     },
     {
       "slug": "normativa__mart_candidati_sunsetting",
       "dataset": "normativa",
       "table": "mart_candidati_sunsetting",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/italia-corpus/normativa/2026/mart_candidati_sunsetting.parquet",
-        "multi_file": false
-      }
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "materia"
+      ]
     },
     {
       "slug": "normativa__mart_materia_stato",
       "dataset": "normativa",
       "table": "mart_materia_stato",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/italia-corpus/normativa/2026/mart_materia_stato.parquet",
-        "multi_file": false
-      }
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "materia",
+        "stato"
+      ]
     },
     {
       "slug": "riferimenti__mart_citazioni_per_origine",
       "dataset": "riferimenti",
       "table": "mart_citazioni_per_origine",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/italia-corpus/riferimenti/2026/mart_citazioni_per_origine.parquet",
-        "multi_file": false
-      }
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "origine"
+      ]
     },
     {
       "slug": "riferimenti__mart_debt_legale",
       "dataset": "riferimenti",
       "table": "mart_debt_legale",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/italia-corpus/riferimenti/2026/mart_debt_legale.parquet",
-        "multi_file": false
-      }
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "fonte_stato",
+        "bersaglio_stato",
+        "origine"
+      ]
     },
     {
       "slug": "riferimenti__mart_top_bersagli",
       "dataset": "riferimenti",
       "table": "mart_top_bersagli",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/italia-corpus/riferimenti/2026/mart_top_bersagli.parquet",
-        "multi_file": false
-      }
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "bersaglio_source_path"
+      ]
     }
   ],
-  "signals": [
-    {
-      "id": "akn_act_meta",
-      "source_id": "italia_corpus",
-      "status": "ok",
-      "label": "akn_act_meta",
-      "detail": "anno 2026 — mart: si",
-      "action": "",
-      "run": {
-        "run_id": "20261019T142733Z_df048592",
-        "year": 2026,
-        "status": "SUCCESS",
-        "quality_score": {
-          "raw": 100,
-          "clean": 100,
-          "mart": 100
-        },
-        "output_rows": {
-          "clean": 20774,
-          "mart": 242
-        },
-        "output_bytes": {
-          "raw": 748123,
-          "clean": 405962,
-          "mart": 4209
-        },
-        "started_at": "2026-10-19T14:27:33.950618+00:00",
-        "finished_at": "2026-10-19T14:27:34.222175+00:00",
-        "duration_seconds": 0.272
-      }
-    },
-    {
-      "id": "akn_relations",
-      "source_id": "italia_corpus",
-      "status": "ok",
-      "label": "akn_relations",
-      "detail": "anno 2026 — mart: si",
-      "action": "",
-      "run": {
-        "run_id": "20261019T142734Z_97d815fa",
-        "year": 2026,
-        "status": "SUCCESS",
-        "quality_score": {
-          "raw": 100,
-          "clean": 100,
-          "mart": 100
-        },
-        "output_rows": {
-          "clean": 394811,
-          "mart": 15
-        },
-        "output_bytes": {
-          "raw": 8889567,
-          "clean": 12571453,
-          "mart": 2087
-        },
-        "started_at": "2026-10-19T14:27:34.628638+00:00",
-        "finished_at": "2026-10-19T14:27:35.927167+00:00",
-        "duration_seconds": 1.299
-      }
-    },
-    {
-      "id": "normativa",
-      "source_id": "italia_corpus",
-      "status": "ok",
-      "label": "normativa",
-      "detail": "anno 2026 — mart: si",
-      "action": "",
-      "run": {
-        "run_id": "20261019T142736Z_f6fb88c4",
-        "year": 2026,
-        "status": "SUCCESS",
-        "quality_score": {
-          "raw": 100,
-          "clean": 100,
-          "mart": 100
-        },
-        "output_rows": {
-          "clean": 22017,
-          "mart": 119
-        },
-        "output_bytes": {
-          "raw": 2810477,
-          "clean": 1635754,
-          "mart": 5962
-        },
-        "started_at": "2026-10-19T14:27:36.336722+00:00",
-        "finished_at": "2026-10-19T14:27:36.680281+00:00",
-        "duration_seconds": 0.344
-      }
-    },
-    {
-      "id": "riferimenti",
-      "source_id": "italia_corpus",
-      "status": "ok",
-      "label": "riferimenti",
-      "detail": "anno 2026 — mart: si",
-      "action": "",
-      "run": {
-        "run_id": "20261019T142737Z_c8c80652",
-        "year": 2026,
-        "status": "SUCCESS",
-        "quality_score": {
-          "raw": 100,
-          "clean": 95,
-          "mart": 100
-        },
-        "output_rows": {
-          "clean": 136441,
-          "mart": 205
-        },
-        "output_bytes": {
-          "raw": 11262882,
-          "clean": 4637723,
-          "mart": 8835
-        },
-        "started_at": "2026-10-19T14:27:37.109517+00:00",
-        "finished_at": "2026-10-19T14:27:38.060746+00:00",
-        "duration_seconds": 0.951
-      }
-    }
-  ],
-  "codelists": [],
-  "entities": {
-    "entities": {
-      "Nazione": {
-        "entity": "Nazione",
-        "label": "Nazione",
-        "datasets": [
-          {
-            "slug": "normativa",
-            "name": "Normativa",
-            "column": "stato",
-            "semantic_type": "country_code"
-          }
-        ],
-        "types": {
-          "country_code": 1
-        }
-      }
-    },
-    "bridges": []
-  }
+  "checks": [],
+  "codelists": []
 }
